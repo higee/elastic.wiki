@@ -83,7 +83,7 @@
 
 ### Aggregation 별 parameter
 
-<a name='terms'></a>
+<a name='min_doc'></a>
 #### Terms Histogram
 
 * min_doc_count : bucket 내 최소 documents 개수 설정하여 그 이하의 documents를 갖는 bucket은 제외

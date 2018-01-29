@@ -51,8 +51,8 @@ $ sudo wget https://raw.githubusercontent.com/higee/elastic/class2/Week3_Elastic
 $ sudo yum install elasticsearch-5.6.4 -y
 $ sudo su
 $ cd /etc/elasticsearch
-$ wget https://raw.githubusercontent.com/higee/elastic/class2/Week3_Elasticsearch/code/Install/jvm.options
-$ wget https://raw.githubusercontent.com/higee/elastic/class2/Week3_Elasticsearch/code/Install/elasticsearch.yml
+$ wget https://raw.githubusercontent.com/higee/elastic/class2/Week3_Elasticsearch/code/Install/elasticsearch/jvm.options
+$ wget https://raw.githubusercontent.com/higee/elastic/class2/Week3_Elasticsearch/code/Install/elasticsearch/elasticsearch.yml
 $ ps -p 1
 $ sudo chkconfig --add elasticsearch
 $ sudo -i service elasticsearch start

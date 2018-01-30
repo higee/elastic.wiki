@@ -62,9 +62,3 @@
 ### 생성하기
 
 `Create` 선택
-
----
-
-#### 주의
-* Kibana에 index를 등록하는 작업은 Elasticsearch index에 저장된 data를 불러오는 작업이다.
-* 그러므로 이 작업을 하기 전에 Kibana에서 사용하려는 Elasticsearch Index에 데이터가 저장되어 있어야 한다.

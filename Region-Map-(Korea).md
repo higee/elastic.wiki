@@ -123,7 +123,7 @@
           '
           ```
 
-#### Region Map 시각화 <a name="vis></a>
+#### Region Map 시각화 <a name="vis"></a>
 
 * Visualize에서 Region Map 선택
 

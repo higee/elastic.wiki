@@ -48,7 +48,7 @@
 | argument|  설명  | 예시| 의미 |
 | ------- |-------|----|---|
 | index  | index 선택 | `.es(index=shopping)` | `shopping`라는 index 사용 |
-| q      | document 선택 [(문법)](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax) | `.es(q=고객성별:여성)`| `고객성별이`이 여성인 document 사용
+| q      | document 선택 [(문법)](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl-query-string-query.html#query-string-syntax) | `.es(q=고객성별:여성)`<br /> `.es(q='상품분류:(니트 OR 청바지) AND 고객성별:남성')`| `고객성별이`이 여성인 document 사용 <br /> `상품분류`가 니트/청바지 중 하나이면서 `고객성별`이 남성인 document 사용
 | timefield | timefield 선택 (timelion x축) | `.es(timefield=주문시간)` | `주문시간` field를 tiemfield(x축)으로 사용 |
 | metric | aggregation 선택 (timelion y축)  | `.es(metric=sum:상품가격)`| `price` field의 sum 값을 y축에 표시 |
 | offset | 설정한 시간만큼 전의 값을 표시 <br /> (형식: 1h, 1d, 1w, 1M, 1y)  | `.es(offset=-1M)`| 한 달 전 값을 표시|
@@ -64,7 +64,7 @@
 
 | argument      |  설명          |  예시 | 의미 |
 | ------------- |------------| -----| ----- |
-| operator| eq, ne, gt(e), lt(e) | `.es().if(gt, 5, 10, 0)` <br/> `.es.().if(lt, .es(q=고객성별:여성), 1, 0)` | .es() 값이 5보다 크면 10으로, 작으면 0으로 설정  <br/> .es() 값이 .es(q=고객성별:여성)보다 작으면 1, 크면 0으로 설정 |
+| operator| eq, ne, gt(e), lt(e) | `.es().if(gt, 5, 10, 0)` <br/> `.es().if(lt, .es(q=고객성별:여성), 1, 0)` | .es() 값이 5보다 크면 10으로, 작으면 0으로 설정  <br/> .es() 값이 .es(q=고객성별:여성)보다 작으면 1, 크면 0으로 설정 |
 | if | 비교할 값 | `.es().if(gt, 5, 10, 0)` | .es() 값이 5보다 크면 10으로, 작으면 0으로 설정 |
 | then | 조건이 참일 경우 표시할 값  | `.es().if(gt, 5, 10, 0)` | .es() 값이 5보다 크면 10으로, 작으면 0으로 설정|
 | else | 조건이 거짓일 경우 표시할 값  | `.es().if(gt, 5, 10, 0)` | .es() 값이 5보다 크면 10으로, 작으면 0으로 설정 |

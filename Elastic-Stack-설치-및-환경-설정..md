@@ -125,12 +125,13 @@ $ cd fc
 ### Elasticsearch 환경설정
 
 <a name='bootstrap'></a>
-#### Elasticsearch Bootstrap Check 통과하기
+#### Elasticsearch Bootstrap Check 통과하기 ([링크1](https://www.elastic.co/guide/en/elasticsearch/reference/current/bootstrap-checks.html), [링크2](https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html))
 
 * max file descriptors 늘려주기
      * 설명
          * Mac OS 및 Linux만 해당 (Windows는 불필요)
          * Elasticsearch를 구동중인 사용자의 open files descriptors를 65536까지 올려야 함
+         * RPM and Debian 패키지의 경우 default로 65536으로 설정되어 있으므로 이 설정이 불필요하다
      * 방법
          * 작업 전 확인 : `$ ulimit -Hn` (default로 4096이 출력될 것이다)
          * limits.conf 편집 : `$ sudo vim /etc/security/limits.conf`
@@ -182,6 +183,9 @@ $ cd fc
 #### JVM Options
 
 * 설명
+    * minimum heap size (Xms)와 maximum heap size (Xmx) 일치 권장
+    * 일반적으로는 서버 메모리의 절반정도 할당할 것 권장 (나머지는 시스템 사용 위해 남겨둔다)
+    * JVM heap size를 높게 설정하면 caching을 더 많이할 수 있지만 지나치게 많을 경우 garbage collection pause이 길게 발생할 수 있다
     * 테스트 환경에서 Free Tier EC2 Instance를 선택했기에 JVM의 Heat Size를 줄여줘야 한다
     * 넉넉한 EC2 Instance를 선택했다면 이 작업은 스킵해도 된다
 * 방법

@@ -201,7 +201,7 @@ $ cd fc
     ```
     * 저장 : `ESC 누르고 :wq 입력 후 Enter`
 
-    [[ images/install/jvm.gif | height = 500px | width = 1024px]]
+    [[ images/install/elasticsearch_jvm.gif | height = 500px | width = 1024px]]
 
 
 <a name='elasticsearch_network'></a>

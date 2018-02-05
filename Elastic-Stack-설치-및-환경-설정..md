@@ -16,6 +16,8 @@
         * [Bootstarp Checks](#bootstrap)
         * [JVM Options](#jvm)
         * [Network](#elasticsearch_network)
+    * Logstash
+        * [JVM Options](#logstash-jvm)
     * Kibana
         * [Network](#kibana_network)
 * 애플리케이션 실행
@@ -192,10 +194,10 @@ $ cd fc
     * elasticsearch config 디렉토리 이동 :  `$ cd /home/ec2-user/fc/elasticsearch-5.6.4/config`
     * jvm 설정 파일 편집 : `$ vim jvm.options`
     * 편집 모드 : `i` 입력
-    * Xms와 Xmx를 모두 512m로 변경
+    * Xms와 Xmx를 모두 128m로 변경
     ```
-    -Xms512m
-    -Xmx512m
+    -Xms128m
+    -Xmx128m
     ```
     * 저장 : `ESC 누르고 :wq 입력 후 Enter`
 
@@ -214,6 +216,26 @@ $ cd fc
 * 저장 : `ESC 입력 후 :wq 후 Enter`
 
 [[ images/install/elasticsearch_yml.gif | height = 500px | width = 1024px]]
+
+---
+<a name='logstash_jvm'></a>
+### Logstash 환경설정
+
+* 설명
+    * 테스트 환경에서 Free Tier EC2 Instance를 선택했기에 JVM의 Heat Size를 줄여줘야 한다
+    * 넉넉한 EC2 Instance를 선택했다면 이 작업은 스킵해도 된다
+* 방법
+    * logstash config 디렉토리 이동 :  `$ cd /home/ec2-user/fc/logstash-5.6.4/config`
+    * jvm 설정 파일 편집 : `$ vim jvm.options`
+    * 편집 모드 : `i` 입력
+    * Xms와 Xmx를 모두 128m로 변경
+    ```
+    -Xms128mm
+    -Xmx128mm
+    ```
+    * 저장 : `ESC 누르고 :wq 입력 후 Enter`
+
+    [[ images/install/logstash-jvm.gif | height = 500px | width = 1024px]]
 
 ---
 

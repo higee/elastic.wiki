@@ -230,8 +230,8 @@ $ cd fc
     * 편집 모드 : `i` 입력
     * Xms와 Xmx를 모두 128m로 변경
     ```
-    -Xms128mm
-    -Xmx128mm
+    -Xms128m
+    -Xmx128m
     ```
     * 저장 : `ESC 누르고 :wq 입력 후 Enter`
 

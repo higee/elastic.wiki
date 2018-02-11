@@ -119,7 +119,7 @@ $ cd fc
 
 #### Kibana 설치 파일 제거
 
-`$ rm kibana-5.6.4.tar.gz`
+`$ rm kibana-5.6.4-linux-x86_64.tar.gz`
 
 ---
 

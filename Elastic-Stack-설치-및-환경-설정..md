@@ -218,7 +218,7 @@ $ cd fc
 [[ images/install/elasticsearch_yml.gif | height = 500px | width = 1024px]]
 
 ---
-<a name='logstash_jvm'></a>
+<a name='logstash-jvm'></a>
 ### Logstash 환경설정
 
 * 설명

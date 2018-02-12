@@ -643,6 +643,7 @@ GET shopping/_search
 * 사용 가능한 Boolean Clauses
     * must : 반드시 만족해야 하는 query
     * must not : 반드시 제외되어야 하는 query
+    * should : n개 이상 만족해야 하는 query (n : minimum_should_match로 설정)
 * 예시 
 ```
 GET shopping/shopping/_search
@@ -664,6 +665,51 @@ GET shopping/shopping/_search
 }
 ```
 [[ images/api/search/bool.png | height = 500px | width = 1024px]]
+
+
+```
+GET shopping/_search
+{
+  "query": {
+    "bool": {
+      "must": [
+        {
+          "range": {
+            "고객나이": {
+              "gt": 25
+            }
+          }
+        }
+      ],
+      "must_not": [
+        {
+          "wildcard": {
+            "서울주소_시도": "경?도"
+            }
+          }
+      ], 
+      "should": [
+        {
+          "term": {
+            "결제카드": "우리"
+          }
+        },
+        {
+          "script": {
+            "script": {
+              "source": "doc['주문시간'].date.hourOfDay > 18"
+            }
+          }
+        }
+      ],
+      "minimum_should_match": 1
+    }
+  }
+}
+```
+
+[[ images/api/search/bool2.png | height = 500px | width = 1024px]]
+
 
 <a name='term'></a>
 #### [Term Query](https://www.elastic.co/guide/en/elasticsearch/reference/5.4/query-dsl-term-query.html)

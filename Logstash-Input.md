@@ -266,7 +266,7 @@
      }
    }
    ```
-   * logstash 실행 : `$ bin/logstash -f db.conf`
+   * logstash 실행 : `$ bin/logstash -f log.conf`
 * 주요 Configuration Options (전체는 [참고](https://www.elastic.co/guide/en/logstash/current/plugins-inputs-jdbc.html#plugins-inputs-jdbc-jdbc_driver_library))
     * `jdbc_connection_string`
         * 사용하는 db 종류, db가 위치한 host, db 이름 등 명시해야 한다

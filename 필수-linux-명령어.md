@@ -28,7 +28,7 @@
 
 <a name='mkdir'></a>
 #### 디렉토리 생성 (mkdir - make a directory)
-* 명령어 : `$ mkdir {생성하려는 디렉토리 경로}
+* 명령어 : `$ mkdir {생성하려는 디렉토리 경로}`
 * 예시
     * 코드 : `$ mkdir users`
     * 의미 :  (현재 디렉토리에) `users` 라는 디렉토리를 생성해라 
